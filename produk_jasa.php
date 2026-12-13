@@ -1,31 +1,32 @@
 <?php
-require('./jasa.php');
+
+//panggil file propertyconstant
+require('./Jasa.php');
+require_once('./VirtualAccount.php');
+require_once('./Qris.php');
+
+use Pbo\Marketplace\Jasa;
+use Pbo\Marketplace\VirtualAccount;
+use Pbo\Marketplace\Qris;
+
+//object
+$produk = new Jasa();
+
+$produk->setKode('P0001')->setNama('Laptop')->setHarga('1000000')->setStok(5);
 
 
-use Pbo\Marketplace\jasa;
-
-//Objek
-$produk = new jasa();
-
-$produk->setKode('P0001')
-    ->setNama('Laptop')
-    ->setHarga(10000000)
-    ->setStok(5);
-
-//Hasil
+//hasil
 echo "Produk: " . $produk->getNama();
 echo "<br/>";
-
 echo "Harga: " . $produk->getHarga();
 echo "<br/>";
-
-echo "Stok: " . $produk->getStok();
+echo "Stock: " . $produk->getStok();
 echo "<br/>";
-
 echo "Pajak: " . $produk->pajak() . "%";
 echo "<br/>";
-
-echo "Total Harga Setelah Bayar Pajak : Rp." . $produk->total();
-
 echo "<br/>";
-echo "Metode Pembayaran: " . $produk->payment('qris');
+echo "Total harga setelah pajak: Rp." . $produk->total();
+echo "<br/>";
+echo "Metode pembayaran: " . $produk->payment(new VirtualAccount());
+echo "<br/>";
+echo "Metode pembayaran: " . $produk->payment(new Qris());
